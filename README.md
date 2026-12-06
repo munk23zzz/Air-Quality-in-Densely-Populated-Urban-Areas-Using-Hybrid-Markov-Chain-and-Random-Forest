@@ -100,6 +100,13 @@ Verified environment for the committed outputs: Python 3.12.16, pandas 3.1.2, sc
 └── README.md
 ```
 
-## 7. Data source & licence
+## 7. Catatan implementasi
+
+- Notebook asli bernama `final ai.ipynb`; di repo ini dinamai `AQI_Hybrid_Markov_RF.ipynb` agar aman di URL/Colab.
+- Dataset mentah di repo **sudah** memakai label Inggris (`GOOD`/`MODERATE`/`UNHEALTHY`, `NO DATA AVAILABLE`), sedangkan notebook awal memetakan label Indonesia (`BAIK`/`SEDANG`/…, `TIDAK ADA DATA`). Pemetaan dan filter baris tanpa data di `cleanData()` karena itu menerima **kedua** penulisan — tidak ada baris yang diam-diam berubah jadi `NaN`.
+- `%matplotlib inline` ditambahkan di sel pertama supaya grafik tetap tertangkap baik di Colab maupun saat dieksekusi lewat `nbconvert`.
+- Seluruh sel dieksekusi tanpa error dan output (termasuk 2 gambar) tersimpan di dalam file `.ipynb`.
+
+## 8. Data source & licence
 
 Daily ISPU (Indeks Standar Pencemar Udara) records for DKI Jakarta, station DKI1 Bundaran HI, as published by the Jakarta provincial environment agency (DLH DKI Jakarta) and distributed via public open-data portals. Data is used here for academic/analytical purposes; no personal data is involved. Code in this repository is free to reuse with attribution.
