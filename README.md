@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Ringkasan
+## 1. Overview
 
 Two models and one combination are compared on the same walk-forward test window:
 
@@ -100,12 +100,12 @@ Verified environment for the committed outputs: Python 3.12.16, pandas 3.1.2, sc
 └── README.md
 ```
 
-## 7. Catatan implementasi
+## 7. Implementation notes
 
-- Notebook asli bernama `final ai.ipynb`; di repo ini dinamai `AQI_Hybrid_Markov_RF.ipynb` agar aman di URL/Colab.
-- Dataset mentah di repo **sudah** memakai label Inggris (`GOOD`/`MODERATE`/`UNHEALTHY`, `NO DATA AVAILABLE`), sedangkan notebook awal memetakan label Indonesia (`BAIK`/`SEDANG`/…, `TIDAK ADA DATA`). Pemetaan dan filter baris tanpa data di `cleanData()` karena itu menerima **kedua** penulisan — tidak ada baris yang diam-diam berubah jadi `NaN`.
-- `%matplotlib inline` ditambahkan di sel pertama supaya grafik tetap tertangkap baik di Colab maupun saat dieksekusi lewat `nbconvert`.
-- Seluruh sel dieksekusi tanpa error dan output (termasuk 2 gambar) tersimpan di dalam file `.ipynb`.
+- The original notebook file was named `final ai.ipynb`; here it is `AQI_Hybrid_Markov_RF.ipynb` so that it stays URL- and Colab-safe.
+- The raw dataset in this repository uses the English ISPU labels directly (`GOOD` / `MODERATE` / `UNHEALTHY`, `NO DATA AVAILABLE`). `cleanData()` normalizes the casing and validates every label against `CATEGORIES`, dropping anything unexpected while printing the offending values and the row count — no row silently turns into `NaN`.
+- `%matplotlib inline` is set in the first cell so the figures are embedded both in Colab and when the notebook is executed through `nbconvert`.
+- Every cell runs without errors and all outputs (including the 2 figures) are stored inside the `.ipynb` file.
 
 ## 8. Data source & licence
 
